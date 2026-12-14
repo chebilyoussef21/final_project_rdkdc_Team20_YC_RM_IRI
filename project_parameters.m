@@ -9,7 +9,7 @@ function params = project_parameters()
     %params.ACCESSORY_ANGLE = 0;    % todo
     
     % controller parameters
-    params.CONTROLLER_TYPE = 'RR';
+    params.CONTROLLER_TYPE = 'IK'; % 'RR' for resolved rate controller and 'IK' for inverse kinematics controller
     %shared
     params.T_STEP = 0.5;                       % Time step (s)
     params.V_TOLERANCE = 0.001;                % translational tolerance (m)

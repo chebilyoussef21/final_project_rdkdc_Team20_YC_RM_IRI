@@ -28,7 +28,7 @@ function finalerr = move_robot_with_logs_and_safety(params, ur5, q_next, i, time
     ur5.move_joints(q_next, time_step);
     
     % Wait for movement to finish
-    pause_time_sec = ceil(time_step / 1) + 0.5; %divide it to make it faster if needed (i chose 1 for now for safety) and i added 0.5 just in case
+    pause_time_sec = ceil(time_step / 1 + 0.5) ; %divide it to make it faster if needed (i chose 1 for now for safety) and i added 0.5 just in case
     fprintf('Pausing for %d seconds to allow safe mvt..\n', pause_time_sec);
     pause(pause_time_sec);
     

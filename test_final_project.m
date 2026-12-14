@@ -2,6 +2,8 @@
 clear;
 clc;
 
+addpath(genpath(fileparts(mfilename('fullpath'))));
+
 params = project_parameters();
 
 % TEST with retry mechanism
