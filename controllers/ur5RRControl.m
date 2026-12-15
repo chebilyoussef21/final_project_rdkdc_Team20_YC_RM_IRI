@@ -1,8 +1,10 @@
-%ur5RRcontrol.m
+%ur5RRControl.m
 
-function finalerr = ur5RRcontrol(params, g_desired, K, ur5)
+function finalerr = ur5RRControl(params, g_desired, ur5)
     finalerr = -1; % Assume error until convergence reached
     
+    K = params.K_RR_CONTROLLER;
+
     joint_vel_current = zeros(6,1);
     for k = 1:params.RR_MAX_ITERATIONS
         q = ur5.get_current_joints(); %current joint angles

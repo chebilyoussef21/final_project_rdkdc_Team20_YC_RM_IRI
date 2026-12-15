@@ -23,18 +23,17 @@ function finalerr = move_robot_with_logs_and_safety(params, ur5, q_next, i, time
     end
     
     % Send movement command
-    fprintf('Moving to configuration %d...\n', i);
-    
+    %fprintf('Moving to configuration %d...\n', i);
     ur5.move_joints(q_next, time_step);
     
     % Wait for movement to finish
-    pause_time_sec = ceil(time_step / 1 + 0.5) ; %divide it to make it faster if needed (i chose 1 for now for safety) and i added 0.5 just in case
-    fprintf('Pausing for %d seconds to allow safe mvt..\n', pause_time_sec);
+    pause_time_sec = time_step / params.T_STEP_DIVIDER + params.T_STEP_SAFETY_RATIO * time_step; %divide it to make it faster if needed (i chose 1 for now for safety) and i added 0.5 just in case 
+    %fprintf('Pausing for %d seconds to allow safe mvt..\n', pause_time_sec);
     pause(pause_time_sec);
     
     % Read actual joint angles
     actual = ur5.get_current_joints();
     
-    fprintf('Configuration %d completed.\n', i);
+    %fprintf('Configuration %d completed.\n', i);
     disp(rad2deg(actual)');
 end

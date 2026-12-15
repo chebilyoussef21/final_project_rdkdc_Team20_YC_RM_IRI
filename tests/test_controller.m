@@ -33,7 +33,7 @@ function test_controller(params, ur5)
     
     switch params.CONTROLLER_TYPE
         case 'RR'
-            finalerr = ur5RRcontrol(params, g_start, params.K_RR_CONTROLLER, ur5);
+            finalerr = ur5RRControl(params, g_start, ur5);
         case 'IK'
             finalerr = ur5IKControl(params, g_start, ur5);
         otherwise

@@ -8,21 +8,25 @@ params = project_parameters();
 
 % TEST with retry mechanism
 disp("Testing final project controller");
-for i = 1:3
+MAX_TRIES = 5;
+for i = 1:MAX_TRIES
     try
         % Initialize robot interface
         ur5 = ur5_interface();
         pause(2);
-        test_controller(params, ur5);
-        %final_project(params);
         break
     catch ME
         fprintf('\nAttempt %d failed:\n', i);
         fprintf('%s\n', ME.message);
-        if i == 3
+        if i == MAX_TRIES
             rethrow(ME);
         end
         pause(1);
     end
 end
+disp("UR5 INITIALIZED ");
+%test_controller(params, ur5);
+%test_push_movement(params, ur5);
+%test_transition(params, ur5);
+final_project(params, ur5);
 disp("Done testing final project controller");
