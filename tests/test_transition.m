@@ -6,26 +6,27 @@ function test_transition(params, ur5)
     
     % Test movement to first pose => HOME CONFIGURATION
     q_home = params.HOME_CONFIGURATION;
-    move_robot_with_logs_and_safety(params, ur5, q_home);
+    move_robot_with_logs_and_safety(params, ur5, q_home, 0, 20);
     
     %intermediate starting position to mimic freedrive manual control for simulation
-    q_start = deg2rad([0; -60; 90; -30; -90; 0]);
-    move_robot_with_logs_and_safety(params, ur5, q_start);
+    q_start = params.SIMULATION_START_POSE;
+    move_robot_with_logs_and_safety(params, ur5, q_start, 0, 20);
     
     % Retrieve initial tool pose
     q = ur5.get_current_joints();
     q = q(:);
-    g_push_start = ur5FwdKin(q, params.ROBOT_TYPE, params.ACCESSORY_OFFSET);
+    g_transition_start = ur5FwdKin(q, params.ROBOT_TYPE, params.ACCESSORY_OFFSET);
     
     % Generate desired poses
-    poses = generate_transition_poses(params, g_push_start);
+    poses = generate_transition_poses(params, g_transition_start);
     if isempty(poses)
         disp("No transition poses found");
         return
     end
+
+    params.timer = tic;
         
     %Execute push movement
-    tic;
     gdesired = [];
     switch params.CONTROLLER_TYPE
         case 'RR'

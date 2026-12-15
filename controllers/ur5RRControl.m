@@ -30,6 +30,12 @@ function finalerr = ur5RRControl(params, g_desired, ur5)
             disp('Controller aborted: Near singularity');
             return;
         end
+        %adding points to live plot for singularity debugging (transition)
+        if isfield(params, 'h_mu') && isfield(params, 'h_q5')
+            addpoints(params.h_q5, toc(params.timer), rad2deg(q(5)));
+            addpoints(params.h_mu, toc(params.timer), mu);
+            drawnow limitrate;
+        end
     
         % we compute the desired joint velocities & scale them to see if they exceed the speed limit
         if ~isreal(xi) || any(~isfinite(xi))

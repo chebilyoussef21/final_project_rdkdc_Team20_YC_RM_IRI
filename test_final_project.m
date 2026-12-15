@@ -6,6 +6,27 @@ addpath(genpath(fileparts(mfilename('fullpath'))));
 
 params = project_parameters();
 
+%Prep animated plots for singularity checking
+figure;
+tiledlayout(2,1);
+%plot 1: joint 5 vs time
+nexttile;
+params.h_q5 = animatedline('LineWidth', 1.5);
+yline(0, 'r--');
+yline(180, 'r--');
+yline(-180, 'r--');
+xlabel('Time (s)');
+ylabel('Joint 5 (deg)');
+grid on;
+%plot 2: mu vs time
+nexttile;
+params.h_mu = animatedline('LineWidth', 1.5);
+yline(params.MU_TOLERANCE, 'r--');
+xlabel('Time (s)');
+ylabel('Minimum singular value');
+grid on;
+
+
 % TEST with retry mechanism
 disp("Testing final project controller");
 MAX_TRIES = 5;
@@ -29,4 +50,5 @@ disp("UR5 INITIALIZED ");
 %test_push_movement(params, ur5);
 %test_transition(params, ur5);
 final_project(params, ur5);
+%test_extra_task(params, ur5, params.EXTRA_TASK_GESTURE);
 disp("Done testing final project controller");

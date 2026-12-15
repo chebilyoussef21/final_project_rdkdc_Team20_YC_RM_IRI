@@ -24,6 +24,7 @@ function finalerr = final_project(params, ur5)
 
     % Depending on controller type requested, we run the controller to desired pose in which it will automatically handle push front 
     % WE INCLUDE transition to push back such that once the robot adjusts correctly to start push back action it then runs same command
+    params.timer = tic;
     if strcmpi(params.CONTROLLER_TYPE, 'IK')
         disp('Executing first push (push front)');
         g_push_end = generate_push_pose(params, ur5); 

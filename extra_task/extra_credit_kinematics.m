@@ -1,10 +1,10 @@
-function [g, Jb, jointOrigins] = extra_credit_kinematics(q, robotType)
+function [g, Jb, jointOrigins] = extra_credit_kinematics(params, q)
     % Nominal base_link to tool0 FK and linear-first body Jacobian.
     q = q(:);
     assert(numel(q) == 6 && isreal(q) && all(isfinite(q)), ...
         'Expected six finite joint angles in radians.');
     
-    switch lower(char(robotType))
+    switch lower(char(params.ROBOT_TYPE))
         case 'ur5e'
             a = [0 -0.425 -0.3922 0 0 0];
             d = [0.1625 0 0 0.1333 0.0997 0.0996];
