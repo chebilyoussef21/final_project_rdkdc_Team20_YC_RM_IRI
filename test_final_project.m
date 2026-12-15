@@ -46,9 +46,16 @@ for i = 1:MAX_TRIES
     end
 end
 disp("UR5 INITIALIZED ");
+
+disp("CURRENT JOINTS:");
+disp(ur5.get_current_joints());
+disp("REQUESTED START POSE:");
+disp(params.START_POSE);
+disp("REQUESTED HOME:");
+disp(params.HOME_CONFIGURATION);
 %test_controller(params, ur5);
 %test_push_movement(params, ur5);
 %test_transition(params, ur5);
 final_project(params, ur5);
-%test_extra_task(params, ur5, params.EXTRA_TASK_GESTURE);
+%test_extra_task(params, ur5);
 disp("Done testing final project controller");

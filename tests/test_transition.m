@@ -9,7 +9,7 @@ function test_transition(params, ur5)
     move_robot_with_logs_and_safety(params, ur5, q_home, 0, 20);
     
     %intermediate starting position to mimic freedrive manual control for simulation
-    q_start = params.SIMULATION_START_POSE;
+    q_start = params.START_POSE;
     move_robot_with_logs_and_safety(params, ur5, q_start, 0, 20);
     
     % Retrieve initial tool pose

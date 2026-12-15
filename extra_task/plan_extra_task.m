@@ -1,10 +1,10 @@
 %plan_extra_task.m
 
-function plan = plan_extra_task(params, q0, gesture)
+function plan = plan_extra_task(params, q0)
     q0 = q0(:);
     g0 = ur5FwdKin(q0, params.ROBOT_TYPE, params.ACCESSORY_OFFSET);
 
-    gesture = lower(char(gesture));
+    gesture = lower(char(params.EXTRA_TASK_GESTURE));
 
     switch gesture
         case 'wave'
@@ -70,7 +70,7 @@ function plan = plan_extra_task(params, q0, gesture)
             gd = gesture_pose(g0, gesture, (k-1+fraction)/(N-1));
             g = ur5FwdKin(q, params.ROBOT_TYPE, params.ACCESSORY_OFFSET);
             Jb = ur5BodyJacobian(q, params.ROBOT_TYPE, params.ACCESSORY_OFFSET);
-            origins = get_joint_origins(q, params.ROBOT_TYPE);
+            origins = get_joint_origins(params, q);
 
             dp = norm(g(1:3,4)-gd(1:3,4));
             dR = norm(g(1:3,1:3)-gd(1:3,1:3),'fro');

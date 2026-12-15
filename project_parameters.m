@@ -5,20 +5,24 @@ function params = project_parameters()
 
     params.EXTRA_TASK_GESTURE = 'heart';
     
-    params.SIMULATION = true;
+    params.SIMULATION = false;
     if params.SIMULATION
         params.T_STEP_DIVIDER = 1; %makes steps quicker but this guard is to make sure we don't run this IRL to not cause issues
         params.T_STEP_SAFETY_RATIO = 0.25;
-        params.SIMULATION_START_POSE = deg2rad([0; -60; 120; -60; 90; 0]);
+        params.START_POSE = deg2rad([0; -60; 120; -60; 90; 0]);
     else
+        params.WAIT_FOR_PENDANT_CTRL = 15;
         params.T_STEP_DIVIDER = 1;
-        params.T_STEP_SAFETY_RATIO = 0.25; %we add 25% of time step in pause after movement
+        params.T_STEP_SAFETY_RATIO = 0.5; %we add 25% of time step in pause after movement
+        params.START_POSE = [-0.7536; -1.7936; -2.2889; 4.0520; -0.5382; -3.8450];
     end
 
     %robot config
     params.ROBOT_TYPE = 'ur5';
-    params.HOME_CONFIGURATION = deg2rad([0; -90; 90; -90; -90; 0]);
-    params.ACCESSORY_OFFSET = [0, 0, 0]; % OFFSET X, Y, Z  ==> todo
+    params.HOME_CONFIGURATION = deg2rad([-70; -70; -120; 200; -45; -200]);
+    %params.HOME_CONFIGURATION = [-0.6757; -1.9436; -2.2259; 3.1648; -0.0414; -3.8183];
+    params.LINK_TO_HEEL_DISTANCE = 0.16;
+    params.ACCESSORY_OFFSET = [0.125, 0.05, 0]; % OFFSET X, Y, Z  ==> todo
     %params.ACCESSORY_ANGLE = 0;    % todo
     
     % controller parameters
@@ -45,8 +49,8 @@ function params = project_parameters()
     params.PUSH_DISTANCE = 0.03;          % 3 cm
     params.TRANSITION_CLEARANCE = 0.05;   % 5 cm
     params.RETRACTION_DISTANCE = params.TRANSITION_CLEARANCE; %retraction for transition
-    params.LIFT_DISTANCE = params.CUBE_WIDTH + params.TRANSITION_CLEARANCE; %(cube_width=cube_height => cube_height/2 bcs center push * 2 for safety , 2/2=1)
-    params.TRAVERSAL_DISTANCE = params.CUBE_WIDTH + 2*params.RETRACTION_DISTANCE; %moving across cube in transition
+    params.LIFT_DISTANCE = params.CUBE_WIDTH + params.TRANSITION_CLEARANCE + params.ACCESSORY_OFFSET(2); %(cube_width=cube_height => cube_height/2 bcs center push * 2 for safety , 2/2=1)
+    params.TRAVERSAL_DISTANCE = params.CUBE_WIDTH + 2*params.RETRACTION_DISTANCE + params.LINK_TO_HEEL_DISTANCE + params.ACCESSORY_OFFSET(1)/2; %moving across cube in transition
 
     %for movement with safety (speed limit avoidance)
     params.MVT_TIME_INTERVAL = 10;        % seconds
