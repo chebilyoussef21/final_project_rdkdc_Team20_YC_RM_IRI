@@ -1,9 +1,10 @@
 %IK_best_solution_solver.m
 % Finding best solution among 8 IK solutions
 
-function q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_current)
+function q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_current, is_extra_task)
     best_cost = Inf;
     q_next = [];
+    rejection_reasons = {};
     for i = 1:8
         ik_solution = ik_sols(:,i); % 6 element column vector with each row containing theta value
     
@@ -17,7 +18,11 @@ function q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_
         delta_q = atan2(sin(delta_q), cos(delta_q)); % makes sure that 179deg -> -179deg uses shortest angular displacement (2 deg bcs -179deg = 360-179= 181 deg) instead of (358 deg)
     
         % Skip candidates that cannot improve the current best solution
-        cost = norm(delta_q); % Joint displacement cost
+        if is_extra_task
+            cost = norm(delta_q(1:3))^2 + 0.05*norm(delta_q(4:6))^2;  %penalise shoulder and elbow movement=> prefers wrist movement
+        else
+            cost = norm(delta_q); % Joint displacement cost
+        end
         if cost >= best_cost
             continue;
         end
@@ -40,13 +45,20 @@ function q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_
         end
     
         % SAFETY check
-        is_safe_to_continue = safety_check_robot(params, q, q_candidate, joint_vel_current);
-        if ~ is_safe_to_continue
+        [is_safe_to_continue, failure_reason] = safety_check_robot(params, q, q_candidate, joint_vel_current);
+        if ~is_safe_to_continue
+            rejection_reasons{end+1} = sprintf('Solution %d: %s', i, failure_reason);
             continue;
         end
     
         best_cost = cost;
         q_next = q_candidate;
         %best_mu = mu;
+    end
+    if isempty(q_next)
+        warning('IK Solver:NoFeasibleSolution', 'No feasible IK solution found.');
+        for i = 1:numel(rejection_reasons)
+            fprintf('%s\n', rejection_reasons{i});
+        end
     end
 end

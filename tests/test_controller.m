@@ -18,9 +18,8 @@ function test_controller(params, ur5)
         ];
 
     % Test movement to first pose => HOME CONFIGURATION
-    tic;
-    q_home = params.HOME_CONFIGURATION;
-    move_robot_with_logs_and_safety(params, ur5, q_home);
+    params.timer = tic;
+    move_robot_with_logs_and_safety(params, ur5, params.HOME_CONFIG);
 
     q_initial = ur5.get_current_joints();
     q_initial = q_initial(:);

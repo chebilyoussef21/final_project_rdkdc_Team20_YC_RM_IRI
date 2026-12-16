@@ -1,6 +1,12 @@
 %ur5IKcontrol.m
 
-function finalerr = ur5IKControl(params, g_desired, ur5)
+function finalerr = ur5IKControl(params, g_desired, ur5, is_extra_task)
+    arguments
+        params
+        g_desired
+        ur5
+        is_extra_task = false
+    end
     finalerr = -1; % Assume error until convergence reached
     
     q = ur5.get_current_joints(); %current joint angles
@@ -21,7 +27,7 @@ function finalerr = ur5IKControl(params, g_desired, ur5)
         ik_sols = ur5InvKin(g_next, params.ROBOT_TYPE, params.ACCESSORY_OFFSET); % gives us 8 solutions
 
         % Finding best solution among 8 IK solutions
-        q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_current);
+        q_next = IK_best_solution_solver(params, ik_sols, q, g_next, joint_vel_current, is_extra_task);
 
         %if none of the solutions work then we abort
         if isempty(q_next)

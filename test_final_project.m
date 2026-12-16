@@ -26,7 +26,6 @@ xlabel('Time (s)');
 ylabel('Minimum singular value');
 grid on;
 
-
 % TEST with retry mechanism
 disp("Testing final project controller");
 MAX_TRIES = 5;
@@ -47,15 +46,25 @@ for i = 1:MAX_TRIES
 end
 disp("UR5 INITIALIZED ");
 
+%To find best home config
+%{
+ur5.switch_to_pendant_control();
+input('Press ENTER to continue...', 's');
 disp("CURRENT JOINTS:");
-disp(ur5.get_current_joints());
-disp("REQUESTED START POSE:");
-disp(params.START_POSE);
-disp("REQUESTED HOME:");
-disp(params.HOME_CONFIGURATION);
+q=ur5.get_current_joints();
+disp(q);
+disp("CURRENT POSE with fwd kins of current joints");
+disp(ur5FwdKin(q,params.ROBOT_TYPE, params.ACCESSORY_OFFSET))
+%}
+
+%Switch to ros control in case we stopped program at pendant control earlier
+ur5.switch_to_ros_control(); 
+pause(2);
+
 %test_controller(params, ur5);
 %test_push_movement(params, ur5);
 %test_transition(params, ur5);
-final_project(params, ur5);
 %test_extra_task(params, ur5);
+final_project(params, ur5);
+
 disp("Done testing final project controller");

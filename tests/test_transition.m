@@ -3,14 +3,19 @@
 
 function test_transition(params, ur5)
     disp('Testing transition movement');
+    pause(2);
+    ur5.switch_to_ros_control(); %in case we stopped program at pendant control earlier
+    pause(2);
+
     
     % Test movement to first pose => HOME CONFIGURATION
-    q_home = params.HOME_CONFIGURATION;
-    move_robot_with_logs_and_safety(params, ur5, q_home, 0, 20);
+    disp("Starting robot at home");
+    move_robot_with_logs_and_safety(params, ur5, params.HOME_CONFIG, 0, 15);
     
     %intermediate starting position to mimic freedrive manual control for simulation
-    q_start = params.START_POSE;
-    move_robot_with_logs_and_safety(params, ur5, q_start, 0, 20);
+    disp("going to start position");
+    move_robot_with_logs_and_safety(params, ur5, params.START_CONFIG, 0, 15);
+    
     
     % Retrieve initial tool pose
     q = ur5.get_current_joints();
